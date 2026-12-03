@@ -1,0 +1,32 @@
+# NaijaVote Apache Security & Portability Configuration
+
+Options -Indexes
+
+# Block direct HTTP access to sensitive file types (SQL dumps, Markdown docs, env, logs, backups)
+<FilesMatch "\.(sql|md|env|log|ini|bak|sh|gitignore|example\.php)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Explicitly deny dotfiles such as .git, .env, .htaccess
+<FilesMatch "^\.">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Baseline HTTP security headers (when mod_headers is enabled; replaces PHP headers without duplicating)
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

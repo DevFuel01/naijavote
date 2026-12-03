@@ -1,0 +1,23 @@
+# Local secrets & environment configuration (never commit real DB passwords)
+config/local.php
+.env
+.env.*
+
+# Database dumps (keep assessment SQL out of public repositories unless authorized)
+*.sql
+*.sql.gz
+*.zip
+
+# Logs & temporary files
+*.log
+error_log
+php_errors.log
+
+# OS & IDE metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*~
